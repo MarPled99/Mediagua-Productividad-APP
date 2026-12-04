@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
+  <meta name="theme-color" content="#141413" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mediagua 2027" />
+  <title>Mediagua Studio — Sistema Creativo 2027</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Gamified Bauhaus HUD -->
+    <header class="top-hud">
+      <div class="hud-left">
+        <button id="btnOpenFolders" class="icon-btn" title="Carpetas y Páginas Notion" aria-label="Abrir carpetas">
+          <span>☰</span>
+        </button>
+        <div class="brand-lockup" id="btnGoHome">
+          <div class="bauhaus-mark" aria-hidden="true">
+            <span class="bm-circle"></span>
+            <span class="bm-tri"></span>
+            <span class="bm-bar"></span>
+          </div>
+          <div>
+            <div class="brand-title">MEDIAGUA</div>
+            <div class="brand-sub">STUDIO 2027</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <button class="hud-pill streak-pill" id="btnStreakInfo" title="Racha de estudio">
+          <span>🔥</span><strong id="hudStreak">7</strong>
+        </button>
+        <button class="hud-pill xp-pill" id="btnXpInfo" title="Puntos XP y Nivel">
+          <span>✨</span><strong id="hudXp">0</strong>
+        </button>
+        <button class="hud-pill sync-pill" id="btnOpenSync" title="Nube, Instalación y Respaldo">
+          <span id="syncDot" class="sync-dot offline"></span>
+          <span id="syncLabel">Local</span>
+        </button>
+        <button class="icon-btn sound-btn" id="btnToggleSound" title="Activar/Silenciar sonido" aria-label="Sonido">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Level Progress Ribbon -->
+    <div class="level-ribbon">
+      <div class="level-ribbon-inner">
+        <span id="hudRank" class="rank-badge">Nivel 1 · Aprendiz Bauhaus</span>
+        <div class="xp-bar-track">
+          <div id="hudXpBar" class="xp-bar-fill" style="width: 0%"></div>
+        </div>
+        <span id="hudXpNext" class="xp-next">0/250 XP</span>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="mainView" class="main-view" tabindex="-1"></main>
+
+    <!-- Active Focus Timer Bar (hidden unless timer running) -->
+    <div id="focusTimerBar" class="focus-timer-bar hidden">
+      <div class="timer-info">
+        <span class="timer-pulse">●</span>
+        <div>
+          <div id="timerBlockName" class="timer-name">Bloque activo</div>
+          <div id="timerDisplay" class="timer-clock">00:00:00</div>
+        </div>
+      </div>
+      <div class="timer-actions">
+        <button id="btnTimerPause" class="btn-mini">Pausar</button>
+        <button id="btnTimerSave" class="btn-mini btn-green">Guardar hrs</button>
+        <button id="btnTimerCancel" class="btn-mini btn-ghost">✕</button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile-First) -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="camino">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Camino</span>
+      </button>
+      <button class="nav-item" data-tab="mundos">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-label">Mundos</span>
+      </button>
+      <button class="nav-item" data-tab="panel">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Panel</span>
+      </button>
+      <button class="nav-item" data-tab="notion">
+        <span class="nav-icon">📁</span>
+        <span class="nav-label">Notion</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Notion Slide-Over Folders Drawer -->
+  <div id="folderDrawerOverlay" class="drawer-overlay hidden">
+    <aside class="folder-drawer" aria-label="Explorador de carpetas y páginas">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-kicker">WORKSPACE NOTION</div>
+          <h3>Carpetas &amp; Hojas Excel</h3>
+        </div>
+        <button id="btnCloseFolders" class="icon-btn">✕</button>
+      </div>
+      <div id="folderDrawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Notion Full-Page / Modal Editor -->
+  <div id="notionModalOverlay" class="modal-overlay hidden">
+    <div class="notion-sheet" role="dialog" aria-modal="true" aria-labelledby="notionPageTitle">
+      <div class="sheet-topbar">
+        <div id="notionBreadcrumb" class="sheet-breadcrumb">Mediagua Studio</div>
+        <div class="sheet-top-actions">
+          <button id="btnNotionDelete" class="btn-mini btn-red-outline hidden">Eliminar</button>
+          <button id="btnCloseNotion" class="btn-mini">Listo ✓</button>
+        </div>
+      </div>
+      <div id="notionSheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Cloud Sync, Install PWA & Backup Modal -->
+  <div id="syncModalOverlay" class="modal-overlay hidden">
+    <div class="notion-sheet sync-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-topbar">
+        <div class="sheet-breadcrumb">☁️ Nube, Teléfono &amp; Respaldo</div>
+        <button id="btnCloseSync" class="btn-mini">Cerrar ✕</button>
+      </div>
+      <div id="syncSheetBody" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating XP / Feedback Toast -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

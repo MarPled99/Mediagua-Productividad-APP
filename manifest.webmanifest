@@ -1,0 +1,27 @@
+{
+  "name": "Mediagua Studio — Sistema Creativo 2027",
+  "short_name": "Mediagua 2027",
+  "description": "Sistema integral de productividad artística Mediagua Studio 2027 con estética Minimalista Japonesa & Bauhaus, gamificación estilo Duolingo y edición libre estilo Notion.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F4EC",
+  "theme_color": "#141413",
+  "lang": "es",
+  "categories": ["productivity", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
